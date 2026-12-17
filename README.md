@@ -1,110 +1,113 @@
-![Header](https://capsule-render.vercel.app/api?type=waving&color=auto&height=200&section=header&text=Backend%20Developer&fontSize=50)
+<div align="center">
 
-# 안녕하세요! 👋 
-`Backend` `Spring` `Cloud` 분야에서 성장하고 있는 백엔드 개발자입니다.
+![Jhsysng · Backend Engineer · DevOps](https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,100:0369A1&height=175&section=header&text=Jhsysng&fontSize=46&fontColor=FFFFFF&fontAlignY=34&desc=Backend%20Engineer%20%20%2F%20%20DevOps&descAlignY=57&descSize=18)
 
-## 🛠 Technical Skills & Projects
+### 안녕하세요, 백엔드 개발자 조현성입니다 👋
 
-### Backend Development
-```markdown
-📌 Spring Boot & Spring Security
-- Reinput: DDD 기반 도메인 설계 및 구현, 쿼리 최적화 (현재 진행중)
-- MealBuddy: WebSocket 기반 실시간 채팅 시스템 구현
-- ER_SENTINEL: 응급실 혼잡도 알리미 서비스 개발
+Java와 Spring으로 매장의 주문 접수부터 취소, 매출 집계까지 개발합니다.  
+Kubernetes에 서비스를 배포하고, 운영 중 생기는 문제를 로그와 데이터로 추적합니다.
 
-📌 ORM & Query Builder
-- JPA: 다수의 프로젝트에서 도메인 설계 및 구현
-- QueryDSL: Reinput 프로젝트에서 동적 쿼리 최적화 구현
-```
+[![Email](https://img.shields.io/badge/Email-ysng1118@naver.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ysng1118@naver.com)
+[![Tech Blog](https://img.shields.io/badge/Tech_Blog-Tistory-000000?style=for-the-badge&logo=tistory&logoColor=white)](https://codedatasotrage.tistory.com)
 
-### DevOps & Infrastructure
-```markdown
-📌 Cloud & Container
-- AWS: EC2, RDS, S3, ECS, ECR 활용 서비스 배포 경험
-- Docker: 컨테이너화 및 배포 자동화 구현
-- Jenkins: CI/CD 파이프라인 구축
+</div>
 
-📌 Security & Monitoring
-- Spring Security: 인증/인가 시스템 구현
-- AWS IAM: 최소 권한 원칙 기반 보안 설계
-- Logback & OpenSearch: 로그 수집 및 모니터링
-```
+## 🏆 Highlights
 
-### Database & Storage
-```markdown
-📌 Relational Database
-- MySQL: 스키마 설계 및 인덱싱 적용
-- PostgreSQL: 기본적인 CRUD 작업 경험
+| [Reinput](https://github.com/9oormthon-univ/2024_BEOTKKOTTHON_TEAM_24_BE) | [백엔드 기여 기록](https://github.com/9oormthon-univ/2024_BEOTKKOTTHON_TEAM_24_BE/pulls?q=is%3Apr+author%3AJhsysng+is%3Amerged) | [수상 이력](#awards) |
+| :---: | :---: | :---: |
+| **SW개발공모전 최우수상** | **Reinput PR 31건 병합** | **대회 수상 4건** |
 
-📌 NoSQL
-- MongoDB: MealBuddy 채팅 시스템 구현
-- Redis: 캐싱 및 세션 관리 활용
-```
+## ⚙️ Backend & DevOps
 
-## 💼 Featured Projects
+### 주문 처리와 데이터 정합성
 
-### 1. Reinput (2024.03 ~ 현재)
-> 인사이트 관리 및 리마인드 서비스
-- **역할**: 백엔드 개발 및 설계 담당
-- **핵심 구현**:
-  - DDD 기반 도메인 설계로 비즈니스 로직 명확화 및 유지보수성 고려
-  - QueryDSL을 활용한 동적 쿼리 최적화로 조회 성능 개선
-  - GitHub Flow 기반 협업 프로세스 구축
-- **사용 기술**: `Spring Boot` `JPA` `QueryDSL` `AWS`
-- **[GitHub Repository](https://github.com/9oormthon-univ/2024_BEOTKKOTTHON_TEAM_24_BE.git)**
+- **주문 자동 접수** · 결제 확정이 늦어진 주문에 한해 재시도 간격을 지수적으로 늘렸습니다. 매번 최신 주문 상태를 확인해 접수 대상에서 벗어난 주문은 다시 요청하지 않도록 했습니다.
+- **부분 취소** · 제휴사마다 다른 환불액 계산 규칙을 공통 취소 절차에서 분리했습니다. 예약 주문도 환불 요율에 따라 금액을 계산한 뒤 같은 절차로 처리합니다.
+- **매출 집계** · 조회 SQL **6개**에 흩어진 주문 채널 분류 기준 **3가지**를 Java enum으로 통일했습니다. QueryDSL로 채널별 매출을 조회하고 변경 전후 결과를 비교하는 테스트를 작성했습니다.
+- **상품 동기화** · 상품 변경과 삭제를 처리하는 API와 Kafka Consumer를 구현했습니다. 전체 상품을 동기화할 때는 데이터를 나누어 처리합니다.
 
-### 2. MealBuddy (2024.04 ~ 2024.05)
-> 실시간 식사 메이트 매칭 서비스
-- **역할**: 백엔드 개발, 실시간 채팅 시스템 구현
-- **핵심 구현**:
-  - STOMP WebSocket으로 실시간 채팅 구현
-  - MongoDB를 활용한 채팅 메시지 처리
-  - 도메인 이벤트 기반 실시간 알림 시스템 구축
-- **사용 기술**: `Spring Boot` `WebSocket` `MongoDB` `Event Driven`
-- **[GitHub Repository](https://github.com/Jhsysng/MealBuddy_Backend.git)**
+### 배포와 운영
 
-### 3. Pipe Workshop (2023.11 ~ 2024.01)
-> AWS 기반 DevSecOps 파이프라인
-- **역할**: 인프라 설계 및 구현
-- **핵심 구현**:
-  - AWS IAM 기반 최소 권한 정책 설계
-  - Lambda 기반 로그 처리 자동화
-  - OpenSearch 활용 모니터링 시스템 구축
-  - Terraform IaC 템플릿 작성
-- **사용 기술**: `AWS` `Terraform` `Lambda` `OpenSearch`
-- **[GitHub Repository](https://github.com/Jhsysng/pipeworkshop.git)**
+- **Kubernetes · Docker** · Java 애플리케이션을 컨테이너 이미지로 빌드하고 Kubernetes에 배포합니다.
+- **RabbitMQ · Kibana** · 메시지 브로커의 접근 정책이 바뀔 때 서비스별 로그를 조회해 연결 오류가 발생하는지 확인했습니다.
+- **AWS · Jenkins** · EC2, RDS, S3, ECS, ECR을 활용해 서비스를 배포하고 Jenkins로 CI/CD 파이프라인을 구축했습니다.
 
-## 📚 Education & Activities
+## 🚀 Featured Projects
 
-### Current
-- 구름톤 유니브 2기 백엔드 개발 (2024.02 ~ 2024.07)
-  - Spring 기반 백엔드 심화 개발 프로젝트
+### [Reinput](https://github.com/9oormthon-univ/2024_BEOTKKOTTHON_TEAM_24_BE) · 인사이트 관리와 리마인드
 
-### 2023-2024
-- 화이트햇 스쿨 1기 - KITRI
-  - 보안 전문가 과정 수료
-  - AWS 기반 DevSecOps 보안 아키텍처 설계 실습
-- FarmSystem 2기 - 동국대
-  - Spring 기반 백엔드 개발 프로젝트 수행
+**2024.03 시작** · 백엔드 설계 및 개발 · 🏆 한국스마트정보교육원 SW개발공모전 최우수상
 
-## 🏆 Awards
-- 한국스마트정보교육원 SW개발공모전 최우수상 (2024.07)
-- FarmSystem 2nd 경진대회 우수상 (2024.01)
-- SW중심대학 AI 경진대회 SW협의회장상 (2023.08)
-- 동국공대XAI융합대 아이디어 경진대회 장려상 (2023.10)
+저장해 둔 인사이트를 다시 꺼내 볼 수 있도록 [폴더 관리](https://github.com/9oormthon-univ/2024_BEOTKKOTTHON_TEAM_24_BE/pull/83), [무작위 추천](https://github.com/9oormthon-univ/2024_BEOTKKOTTHON_TEAM_24_BE/pull/85), [리마인더](https://github.com/9oormthon-univ/2024_BEOTKKOTTHON_TEAM_24_BE/pull/88)를 구현했습니다.
+
+- DDD를 적용해 도메인을 설계하고 QueryDSL로 동적 조회 쿼리를 최적화했습니다.
+- GitHub Flow 기반 협업 절차를 구축했습니다. [직접 작성해 병합된 PR 31건 보기 →](https://github.com/9oormthon-univ/2024_BEOTKKOTTHON_TEAM_24_BE/pulls?q=is%3Apr+author%3AJhsysng+is%3Amerged)
+
+`Spring Boot` `JPA` `QueryDSL` `AWS`
+
+### [Pipe Workshop](https://github.com/Jhsysng/pipeworkshop) · AWS DevSecOps 파이프라인
+
+**2023.11 – 2024.01** · 인프라 설계 및 구현
+
+- Terraform으로 AWS 인프라를 정의하고 각 역할에 필요한 권한만 부여하도록 IAM 정책을 설계했습니다.
+- Lambda로 로그 처리를 자동화하고 OpenSearch로 모니터링 환경을 구축했습니다.
+
+`AWS IAM` `Terraform` `Lambda` `OpenSearch`
+
+### [MealBuddy](https://github.com/Jhsysng/MealBuddy_Backend) · 실시간 식사 메이트 매칭
+
+**2024.04 – 2024.05** · 백엔드 및 실시간 채팅 개발
+
+- WebSocket과 STOMP로 실시간 채팅을 구현하고 MongoDB에 메시지를 저장했습니다.
+- 도메인 이벤트를 활용해 사용자에게 실시간 알림을 전달했습니다.
+
+`Spring Boot` `WebSocket` `STOMP` `MongoDB`
+
+### Pavo · 기술 서적 스캔 자동화
+
+**개인 프로젝트 · 개발 중**
+
+스캔한 기술 서적을 검색 가능한 PDF로 변환하는 도구를 만들고 있습니다. 본문, 코드, 도식을 구분해 처리하고 원본과 대조해 작은 첨자가 사라지거나 도식의 연결선이 끊기는 문제를 추적합니다.
+
+`OCR` `Document Layout Analysis` `PDF`
+
+### ER_SENTINEL · 응급실 혼잡도 알리미
+
+Spring 기반으로 응급실 혼잡도를 알려주는 서비스를 개발했습니다.
+
+<a id="awards"></a>
+
+## 🏅 Awards
+
+| 시기 | 대회 | 수상 |
+| --- | --- | --- |
+| 2024.07 | 한국스마트정보교육원 SW개발공모전 · Reinput | **최우수상** |
+| 2024.01 | FarmSystem 2nd 경진대회 | **우수상** |
+| 2023.10 | 동국공대XAI융합대 아이디어 경진대회 | **장려상** |
+| 2023.08 | SW중심대학 AI 경진대회 | **SW협의회장상** |
+
+## 🎓 Education & Activities
+
+- **동국대학교** · 컴퓨터공학전공 (2019.02 시작)
+- **구름톤 유니브 2기** · Spring 백엔드 심화 프로젝트 (2024.02 – 2024.07)
+- **KITRI 화이트햇 스쿨 1기** · 보안 전문가 과정 수료, AWS DevSecOps 보안 아키텍처 설계 실습
+- **동국대학교 FarmSystem 2기** · Spring 백엔드 개발 프로젝트
 
 ## 💻 Tech Stack
 
-### 🎯 Core Interests
+### Backend & Infrastructure
 <div align="center">
 
 **Backend Development**  
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=spring-boot&logoColor=white)
-![Spring Security](https://img.shields.io/badge/Spring_Security-6DB33F?style=flat-square&logo=spring-security&logoColor=white)
+![Java](https://img.shields.io/badge/Java-B45309?style=flat-square&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
+![Spring Security](https://img.shields.io/badge/Spring_Security-6DB33F?style=flat-square&logo=springsecurity&logoColor=white)
 ![JPA](https://img.shields.io/badge/JPA-59666C?style=flat-square&logo=hibernate&logoColor=white)
 ![QueryDSL](https://img.shields.io/badge/QueryDSL-0769AD?style=flat-square&logo=java&logoColor=white)
 
 **Infrastructure**  
+![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
 ![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazon-aws&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=flat-square&logo=jenkins&logoColor=white)
@@ -112,16 +115,22 @@
 **Database**  
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
 </div>
+
+**Messaging & Observability**  
+![Kafka](https://img.shields.io/badge/Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white)
+![RabbitMQ](https://img.shields.io/badge/RabbitMQ-FF6600?style=flat-square&logo=rabbitmq&logoColor=white)
+![Kibana](https://img.shields.io/badge/Kibana-005571?style=flat-square&logo=kibana&logoColor=white)
+![OpenSearch](https://img.shields.io/badge/OpenSearch-005EB8?style=flat-square&logo=opensearch&logoColor=white)
 
 ### 👀 Interests & Learning
 <div align="center">
 
 **Infrastructure & DevOps**  
-![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
 ![Terraform](https://img.shields.io/badge/Terraform-7B42BC?style=flat-square&logo=terraform&logoColor=white)
-![Github Action](https://img.shields.io/badge/Github_Action-2088FF?style=flat-square&logo=github-actions&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
 
 **Security & Monitoring**  
 ![SonarQube](https://img.shields.io/badge/SonarQube-4E9BCD?style=flat-square&logo=sonarqube&logoColor=white)
@@ -150,19 +159,13 @@
 ![Slack](https://img.shields.io/badge/Slack-4A154B?style=flat-square&logo=slack&logoColor=white)
 </div>
 
-## 🎓 Education
-- 동국대학교 컴퓨터공학전공 (2019.02 ~)
+<details>
+<summary><strong>기술별 구현 경험</strong></summary>
 
-## 📫 Contact
-<div align="center">
+- **Spring Security** · 인증과 인가 처리
+- **JPA · QueryDSL** · 도메인 모델링과 동적 쿼리 최적화
+- **MySQL · PostgreSQL** · MySQL 스키마와 인덱스 설계, PostgreSQL 기반 데이터 조회 및 변경
+- **MongoDB · Redis** · 채팅 메시지 저장, 캐싱과 세션 관리
+- **Logback · OpenSearch** · 애플리케이션 로그 수집과 모니터링
 
-[![Email](https://img.shields.io/badge/Email-ysng1118@naver.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ysng1118@naver.com)
-[![Tech Blog](https://img.shields.io/badge/Tech_Blog-Tistory-000000?style=for-the-badge&logo=tistory&logoColor=white)](https://codedatasotrage.tistory.com)
-
-</div>
-
-<div align="center">
-
-[![Hits](https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fgithub.com%2FJhsysng&count_bg=%2379C83D&title_bg=%23555555&icon=&icon_color=%23E7E7E7&title=hits&edge_flat=false)](https://hits.seeyoufarm.com)
-
-</div>
+</details>
